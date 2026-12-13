@@ -1,0 +1,8 @@
+#lang eopl
+
+(define (signo n)
+  (cond
+    ((> n 0) 'positivo)
+    ((< n 0) 'negativo)
+    (else 'cero)))
+

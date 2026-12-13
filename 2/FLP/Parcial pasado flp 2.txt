@@ -1,0 +1,282 @@
+Parcial pasado flp 2
+
+Universidad del Valle
+Fundamentos de lenguajes de programación
+
+   
+JPG
+
+Segundo exámen parcial, Duración 1 hora y 30 minutos
+
+   
+JPG
+
+Carlos Andres Delgado S, Msc   
+JPG
+
+carlos.andres.delgado@correounivalle.edu.co
+
+   
+JPG
+
+05 de Diciembre de 2024   
+JPG
+
+Este parcial aporta a RA1 y RA2   
+JPG
+
+1. Preguntas de selección única o múltiple
+   
+JPG
++ 1
+Esta parte vale el 50% del examen   
+JPG
+
+Al implementar objetos en lenguaje del curso, se hace necesario:   
+JPG
+
+a) Incluir un ambiente de clases como variable global   
+JPG
+
+b) Incluir las declaraciones de clase como expresiones   
+JPG
+
+c) Incluir una representación para los objetos al momento de instanciarlos   
+JPG
+
+d) Incluir un nuevo tipo de ambiente extendido que contenga las clases   
+JPG
+
+e) Usar listas de pares variable y valor para representar los objetos   
+JPG
+
+En la programación orientada a objetos la ligadura dinámica es:   
+JPG
+
+a) Una forma de instanciar objetos sin necesidad de definir un constructor   
+JPG
+
+b) Una forma de definir clases abstractas haciendo que las clases hijas tengan su implementación   
+JPG
+
+c) Una forma de ejecutar diferentes implementaciones de un mismo método   
+JPG
+
+d) Una relación entre clases que involucra que una clase se pueda tomar elementos de otra   
+JPG
+
+e) Una forma de definir clases que no pueden ser instanciadas   
+JPG
+
+En la implementación de objetos simples   
+JPG
+
+a) Se representa un objeto como una lista de partes   
+JPG
+
+b) Una parte tiene un nombre de clase y un vector con los campos   
+JPG
+
+c) Se representa un objeto como una lista de clases   
+JPG
+
+d) Al definir el objeto, se crea una lista que contiene los nombres de las clases   
+JPG
+
+e) Al definir un objeto, se van tomando las partes creadas por la cadena de herencia, llegando hasta object que es una lista vacía   
+JPG
+
+En paso por referencia, seleccione los elementos que se incluyeron en el interpretador fueron:   
+JPG
+
+a) Blancos directos para representar variables que se pasan a los procedimientos   
+JPG
+
+b) Blancos indirectos para representar variables que se pasan a los procedimientos   
+JPG
+
+c) Blancos directos para representar valores expresados   
+JPG
+
+d) Blancos indirectos para representar valores expresados   
+JPG
+
+e) Blancos directos para representar las referencias a memoria   
+JPG
+
+¿Como funciona el begin en el lenguaje visto en el curso?   
+JPG
+
+a) Tomas las expresiones y acumula sus valores en una lista que se retorna   
+JPG
+
+b) Si la lista de expresiones es vacía, evalúa solo la expresión, en otro caso evalúa la expresión, las expresiones de la lista y retorna el ultimo valor de la lista   
+JPG
+
+c) El begin recibe sólo una lista de expresiones   
+JPG
+
+d) El begin siempre retorna el último valor de la lista de expresiones   
+JPG
+
+e) El begin recibe una expresión y una lista de expresiones   
+JPG
+
+6) En paso por referencia, en el código:
+
+let
+    f = proc(x, y) ...
+    g = proc(m, n)
+    a = 2
+    b = 3
+in
+    +((f a 2), (g (f 1 2) b))
+```[cite: 5]
+
+Se tiene que:[cite: 5]
+* a) Al hacer `(f a 2)` se tiene que `x` e `y` son targets directos[cite: 5]
+* b) Al hacer `(g (f 1 2) b)` se tiene que `m` y `n` son targets indirectos[cite: 5]
+* c) Al hacer `(f 1 2)` se tiene que `x` e `y` son targets directos[cite: 5]
+* d) Al hacer `(g (f 1 2) b)` se tiene que `m` es un target directo y `n` es uno indirecto[cite: 5]
+* e) Al hacer `(f a 2)` se tiene que `x` es un target indirecto y `y` es uno directo[cite: 5]
+
+7. ¿Cómo es la política de paso por referencia?[cite: 5]
+* a) Cuando se llama un procedimiento, se pasa el ambiente actual para que se consulten las variables[cite: 5]
+* b) Cuando se llama un procedimiento, se pasa la ubicación de la variable y no su contenido[cite: 5]
+* c) Cuando se llama un procedimiento, se pasa el contenido de la variable y no su ubicación[cite: 5]
+* d) Cuando se llama un procedimiento, se pasa la variable directamente[cite: 5]
+* e) Cuando se llama un procedimiento, se crea un ambiente que extiende del vacío que tiene el parámetro formal[cite: 5]
+
+8. Una referencia en asignación se implementa con las siguientes partes:[cite: 5]
+* a) Una lista de identificadores[cite: 5]
+* b) Una posición numérica[cite: 5]
+* c) Un ambiente extendido[cite: 5]
+* d) Un vector de valores[cite: 5]
+* e) Una lista de valores[cite: 5]
+
+9. La herencia en los lenguajes de programación O.O puede ser:[cite: 5]
+* a) Parcial[cite: 5]
+* b) Simple[cite: 5]
+* c) Privada[cite: 5]
+* d) Múltiple[cite: 5]
+* e) Pública[cite: 5]
+
+10. ¿Con respecto a la evaluación de objetos porque se dicen que estos están encapsulados?[cite: 5]
+* a) Porque los objetos pueden compartir sus campos con otros objetos de la misma clase[cite: 5]
+* b) Porque los campos están almacenados en vectores y sólo el objeto puede acceder a ellos[cite: 5]
+* c) Se ejecutan en un ambiente independiente del ambiente principal del programa[cite: 5]
+* d) Porque los campos están almacenados en vectores y sólo el objeto puede acceder a ellos[cite: 5]
+* e) Porque la representación basada en listas de partes lo garantiza[cite: 5]
+
+11. Seleccione las relaciones entre clases en la programación orientada a objetos:[cite: 5]
+* a) Uso[cite: 5]
+* b) Composición[cite: 5]
+* c) Encapsulación[cite: 5]
+* d) Herencia[cite: 5]
+* e) Despacho dinámico[cite: 5]
+
+12. En el lenguaje visto en el curso, seleccione las opciones correctas con respecto al set:[cite: 5]
+* a) Es una operación de valor[cite: 5]
+* b) Es una operación que permite crear una nueva ligadura[cite: 5]
+* c) Es una operación de efecto[cite: 5]
+* d) Es una operación que cambia el valor dentro de una referencia[cite: 5]
+* e) Es una operación que consulta el valor dentro de una referencia[cite: 5]
+
+13. En el lenguaje visto en el curso, cuando se implementa asignación es necesario:[cite: 5]
+* a) Generar un nuevo tipo de ambiente extendido que permita modificaciones[cite: 5]
+* b) Modificar la función apply-env para que retorne referencias[cite: 5]
+* c) Incluir secuencialidad al tener operaciones de efecto[cite: 5]
+* d) Modificar el let para que las ligaduras se puedan modificar[cite: 5]
+* e) Modificar evaluar-expresion para aceptar referencias como expresiones[cite: 5]
+
+14. ¿Indique cuales afirmaciones son ciertas?[cite: 5]
+* a) `(p a)` genera un target indirecto[cite: 5]
+* b) `a = 5` genera un target indirecto[cite: 5]
+* c) `(p a)` genera un target directo[cite: 5]
+* d) `a = proc(x)` genera un target indirecto[cite: 5]
+* e) `(p 5)` genera un target directo[cite: 5]
+
+15. ¿Qué operaciones se pueden realizar con objetos en programación orientada a objetos?[cite: 5]
+* a) Enviar mensajes a objetos[cite: 5]
+b) Convertir un objeto en primitivo   c) Permanente almacenamiento en la base de datos   d) Invocar métodos de un objeto   e) Crear objetos con nuevos estados   2. Preguntas de desarrolloEsta parte vale el 50% del exámen   1. (20 puntos) Considerando el ambiente inicial vacío y la siguiente expresión:Schemelet
+    x = 2
+    y = 4
+    f = proc(n, m)
+        begin
+            set n = *(n, 2);
+            set m = +(n, m);
+            +(n, m)
+        end
+    
+    g = proc(a, b)
+        begin
+            set a = +(a, b);
+            set b = +(a, b);
+            +(a, b)
+        end
+in
+    begin
+        set x = (f (f x y) (g x y));
+        set y = (g x (f x (g x y)));
+        +(x, y)
+    end
+```[cite: 6]
+
+Dibuje los ambientes de esta expresión .Recuerde indicar los cambios que presentan las variables e indicar claramente cuales son blancos directos y cuales son blancos indirectos.[cite: 6]
+
+---
+
+### 2. (30 puntos) Dado el siguiente código en paradigma O.O:[cite: 6]
+
+```scheme
+class p1 extends object
+    field a
+    field b
+
+    method initialize(x, y)
+        begin
+            set a = x;
+            set b = y;
+            0
+        end
+
+    method m1(x, y)
+        +(send self m3(a, b), send self m2(x, y))
+
+    method m2(x, y)
+        begin
+            set b = +(b, x);
+            b
+        end
+
+    method m3(x, y)
+        +(*(x, y), *(b, y))
+
+    class p2 extends p1
+        field b
+        method initialize(x, y)
+            begin
+                super initialize(x, y);
+                set b = +(x, y);
+                0
+            end
+        method m3(x, y)
+            +(b, -(x, y))
+
+    let
+        o1 = new p1(2, 6)
+        o2 = new p2(1, 2)
+    in
+        let
+            a = send o1 m1(5, 6)
+            b = send o2 m1(4, 3)
+        in
+            +(a, b)
+```[cite: 6]
+
+* a) (5 puntos) Dibuje la representación de `o1`[cite: 6]
+* b) (5 puntos) Dibuje la representación de `o2`[cite: 6]
+* c) (10 puntos) Dibuje los ambientes que resultan del llamado de `o1 m1(5,6)`[cite: 6]
+* d) (10 puntos) Dibuje los ambientes que resultan del llamado de `o2 m1(4,3)`[cite: 6]
+
+---

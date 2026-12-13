@@ -1,0 +1,146 @@
+Parcial pasado flp 1
+
+Universidad del Valle
+Fundamentos de compilación e interpretación de lenguajes de programación
+
+   
+JPG
+
+Primer examen parcial, Duración 3 horas
+
+   
+JPG
+
+Carlos Andres Delgado S, Msc   
+JPG
+
+carlos.andres.delgado@correounivalle.edu.co
+
+   
+JPG
+
+14 de Noviembre de 2024   
+JPG
+
+1. Evaluación de expresiones
+Esta parte vale un 40% del examen, para la siguiente expresión dibuje todos los ambientes que se generan:   
+JPG
+
+Scheme
+let
+    x = 10
+    y = 5
+    z = 3
+    f = proc(a, b) +(a, *(b, 2))
+in
+    let
+        a = (f (f z x) y)
+        b = (f (f x y) z)
+        c = (f (f z z) x)
+    in
+        letrec
+            g(x, y) = if >(y, 0) then +(x, (
+                g +(x, 4) -(y, 3)))
+            else let z = (f x y)
+                 in *(z, -(y, x))
+        in
+            ((proc(a, b) proc(n, m) (g n m) b a) y z)
+(Nota escrita en el código: en la penúltima línea se aprecia la tachadura b a)
+
+   
+JPG
+
+La salida es -76
+
+   
+JPG
+
+2. Preguntas de selección única o múltiple
+La parte de opción múltiple vale el 60% de la nota.   
+JPG
+
+Este examen aporta a RA1 y RA2   
+JPG
+
+1. Dada la siguiente especificación inductiva:
+(0,1)∈S 
+(i+1,3j)∈S
+(i,j)∈S
+​
+ 
+   
+JPG
+
+Marque los elementos que pertenecen a esta especificación:   
+JPG
+
+a) 
+(4,81)
+
+   
+JPG
+
+b) 
+(2,9)
+
+   
+JPG
+
+c) 
+(2,12)
+
+   
+JPG
+
+d) 
+(3,0)
+
+   
+JPG
+
+e) 
+(1,3)
+
+   
+JPG
+
+2. Un ambiente es un tipo de dato recursivo que:
+a) Representa sintaxis abstracta en concreta   
+JPG
+
+✗ b) Relaciona variables con sus valores (Marcada con X)   
+JPG
+
+c) Implementa gramáticas   
+JPG
+
+d) Representa sintaxis concreta en sintaxis abstracta   
+JPG
+
+✗ e) Representar variables libres y ligadas (Marcada con X)   
+JPG
+
+3. En un TAD las funciones que contamos son constructores, predicados y extractores que permiten:
+   
+JPG
++ 4
+a) Extractores: Permiten conocer que variante pertenece un tipo de dato   
+JPG
+
+✗ b) Los predicados y extractores se denominan procedimientos observadores (Marcada con X)   
+JPG
+
+✗ c) Constructor: Permite crear un elemento perteneciente al TAD (Marcada con X)   
+JPG
+
+d) Predicado: Permite insertar un elemento nuevo al TAD   
+JPG
+
+✗ e) Un programador puede usar los predicados para conocer los valores internos de un TAD (Marcada con X)
+
+4. Indique qué no es correcto con respecto a la receta de diseño de tipos de datos recursivosa) Incluir una función de validación de datos, esto para asegurar que los constructores trabajan apropiadamente   b) Incluir un extractor para cada pieza de dato   c) Incluir un predicado para cada clase de dato en el tipo de dato   d) Incluir un constructor para cada clase de dato   e) Todas son correctas (ninguna es incorrecta)   5. El ambiente extendido recursivo recibe:a) procnames: lista de símbolos   b) old-env: ambiente   c) condicionales: lista de símbolos   d) cuerpos: lista de expresiones   e) lidss: lista de lista símbolos (argumentos)   6. ¿Que limitación tiene SLLGEN con respecto a la gramáticas?a) No se puede tener variables mutables (Tachada)   b) Sólo puede reconocer números enteros como datos   c) No se puede diferenciar casos que inician igual por la izquierda, ejemplo var x con var x = 10   d) Se deben hacer todos los datatypes con define-datatype para que el interprete funcione   e) No se pueden tener expresiones de más de una línea   7. ¿Porque se debe agregar la expresión letrec?a) Para poder declarar procedimientos, dado que en el let no podemos.   b) Dar más poder expresivo a las clausuras, al agregar más información.   c) Debido a que en el let las definiciones no pueden conocerse así mismas.   d) Porque el let no permite declarar procedimientos en su área de definiciones.   8. Un parser es un procedimiento que:a) Determina si una variable esta ligada o no   b) Permite buscar los valores de ligaduras en los ambientes   c) Transforma sintaxis abstracta a concreta   d) Extrae las unidades significativas de la sintaxis concreta   e) Transforma sintaxis concreta a sintaxis abstracta   9. ¿Que es un árbol de sintaxis abstracta?a) Es el código binario generado por un compilador de un lenguaje.   b) Es el código fuente de un lenguaje de programación.   c) Es una representación de cada parte del programa de acuerdo a las reglas gramaticales   d) Es una representación que se muestra al programador para que entienda los resultados del programa.   e) Es una estructura de datos que se utiliza para representar las estructuras de datos.   10. Un ambiente es un tipo de dato recursivo que:a) El caso de ambiente vacío tiene una lista de identificadores y una lista de valores (Tachada)   b) Permite representar sintaxis abstracta desde sintaxis concreta   c) Tiene dos casos ambiente vacío y ambiente extendido   d) Tiene tres casos: ambiente vacío, ambiente extendido y ambiente sobreextendido   e) El caso de ambiente extendido contiene lista de identificadores, lista de valores y ambiente que extiende   11. Cuando cambiamos la representación interna de un tipo de dato (listas, procedimientos, bits, etc) ¿Que sucede con las funciones externas que usan la interfaz?   a) Cambian, es necesario reestructurar las funciones   b) Cambian levemente, es necesario ajustar los condicionales de las funciones   c) No cambian, pero el cambio de la representación puede implicar nuevas funciones auxiliares   d) No cambian, el cambio de representación no las afecta  
+e) Cambian, pero solo es necesario cambiar los condicionales y los llamados a los extractores   ¿Que es sintaxis concreta o representación externa?   a) Es el código binario generado por un compilador de un lenguaje.   b) Es código en un lenguaje de bajo nivel.   c) Es código en un lenguaje de alto nivel.   d) Es la representación de un tipo de dato a partir de su gramática.   e) Es una estrategia para transformar código en un lenguaje de bajo nivel a uno de alto nivel.   ¿Que se debe tener en cuenta al intentar implementar procedimientos recursivos con let?   a) Se requiere un nuevo tipo de expresión, ya que podríamos tener definiciones recursivas de ligaduras   b) let sólo sirve para ligar valores que no sean procedimientos   c) Se debe cambiar la forma de construir clausura para tener el ambiente actual y no el anterior   d) Al extender del ambiente anterior, los procedimientos no se conocen a sí mismos   e) Las clausuras no contienen el cuerpo del procedimiento, por lo cual no puede conocerlo   Indique cuales de las siguientes opciones son correctas con respecto a la receta de diseño de tipos de datos recursivos   a) Incluir una función de validación de datos, esto para asegurar que los constructores trabajan apropiadamente   b) Incluir un extractor para cada pieza de dato   c) Incluir un constructor para cada clase de dato   d) Incluir una representación de listas o procedimientos para manejar el dato en Racket fácilmente   e) Incluir un predicado para cada clase de dato en el tipo de dato   Dada la siguiente definición de TAD   Scheme(define-datatype dato dato?
+  (datoA (x number?))
+  (datoB (y symbol?) (z (list-of symbol?)) (w dato?))
+)
+¿Que declaraciones son correctas?   a) (datoB 'x '(a b c) (datoA 5))   b) (datoA 'x)   c) (datoB 'z '(t u v) (datoB 'y '(a b c) (datoA 3)))   d) (datoB 'p (datoB 'x '(a b c) (datoA 3)))   e) (datoB 'z '(a b c))

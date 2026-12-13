@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laboratorio: Fundamentos de Linux — Sistemas Operativos</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f5f5f3;
+    --bg-tertiary: #eeede9;
+    --text-primary: #1a1a18;
+    --text-secondary: #6b6b66;
+    --text-tertiary: #9c9a92;
+    --border-tertiary: rgba(0,0,0,0.12);
+    --border-secondary: rgba(0,0,0,0.22);
+    --success-bg: #eaf3de;
+    --success-text: #3b6d11;
+    --warning-bg: #faeeda;
+    --warning-text: #854f0b;
+    --danger-bg: #fcebeb;
+    --danger-text: #a32d2d;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --mono: 'JetBrains Mono', 'Fira Mono', 'Cascadia Code', monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg-primary: #1e1e1c;
+      --bg-secondary: #2a2a28;
+      --bg-tertiary: #242422;
+      --text-primary: #e8e6de;
+      --text-secondary: #9c9a92;
+      --text-tertiary: #6b6b66;
+      --border-tertiary: rgba(255,255,255,0.1);
+      --border-secondary: rgba(255,255,255,0.18);
+      --success-bg: #17340a;
+      --success-text: #97c459;
+      --warning-bg: #412402;
+      --warning-text: #fac775;
+      --danger-bg: #501313;
+      --danger-text: #f09595;
+    }
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    padding: 2rem 1rem;
+  }
+
+  .container {
+    max-width: 760px;
+    margin: 0 auto;
+    background: var(--bg-primary);
+    border-radius: var(--radius-lg);
+    border: 0.5px solid var(--border-tertiary);
+    padding: 2rem;
+  }
+
+  .lab-header { margin-bottom: 1.75rem; }
+  .lab-badge {
+    display: inline-block; font-size: 11px; font-weight: 500;
+    padding: 3px 10px; border-radius: 20px; margin-bottom: 10px;
+    background: var(--bg-secondary); color: var(--text-secondary);
+    border: 0.5px solid var(--border-tertiary); letter-spacing: 0.04em;
+  }
+  .lab-title-1 { font-size: 28px; font-weight: 500; color: red; margin-bottom: 6px; text-align: center;}
+  .lab-title { font-size: 24px; font-weight: 500; color: var(--text-primary); margin-bottom: 4px; }
+
+  .lab-sub { font-size: 14px; color: var(--text-secondary); }
+
+  .progress-bar-wrap { margin-bottom: 1.5rem; }
+  .progress-label { font-size: 12px; color: var(--text-tertiary); margin-bottom: 6px; display: flex; justify-content: space-between; }
+  .progress-track { height: 4px; background: var(--bg-tertiary); border-radius: 2px; }
+  .progress-fill { height: 4px; background: var(--success-text); border-radius: 2px; transition: width 0.3s; }
+
+  .section-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .tab-btn {
+    padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 500;
+    border: 0.5px solid var(--border-secondary); background: transparent;
+    color: var(--text-secondary); cursor: pointer; transition: all 0.15s;
+  }
+  .tab-btn:hover { background: var(--bg-secondary); color: var(--text-primary); }
+  .tab-btn.active { background: var(--text-primary); color: var(--bg-primary); border-color: transparent; }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  .section-intro {
+    font-size: 14px; color: var(--text-secondary); margin-bottom: 1.25rem;
+    line-height: 1.65;
+  }
+
+  .exercises { display: flex; flex-direction: column; gap: 12px; }
+
+  .exercise-card {
+    border: 0.5px solid var(--border-tertiary);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--bg-primary);
+  }
+  .exercise-header {
+    display: flex; align-items: center; gap: 10px;
+    padding: 12px 16px; cursor: pointer;
+    border-bottom: 0.5px solid transparent;
+    transition: background 0.1s;
+  }
+  .exercise-header:hover { background: var(--bg-secondary); }
+  .exercise-header.open { border-bottom-color: var(--border-tertiary); }
+  .ex-num {
+    width: 24px; height: 24px; border-radius: 50%;
+    background: var(--bg-secondary);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 500; color: var(--text-secondary);
+    flex-shrink: 0;
+  }
+  .ex-title { font-size: 14px; font-weight: 500; color: var(--text-primary); flex: 1; }
+  .ex-diff { font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 20px; }
+  .diff-easy { background: var(--success-bg); color: var(--success-text); }
+  .diff-med  { background: var(--warning-bg); color: var(--warning-text); }
+  .diff-hard { background: var(--danger-bg);  color: var(--danger-text);  }
+  .ex-chevron { font-size: 12px; color: var(--text-tertiary); transition: transform 0.2s; }
+  .ex-chevron.open { transform: rotate(90deg); }
+
+  .exercise-body { display: none; padding: 16px; }
+  .exercise-body.open { display: block; }
+
+  .ex-objective {
+    font-size: 13px; color: var(--text-secondary); margin-bottom: 12px;
+    line-height: 1.6; padding: 10px 12px;
+    background: var(--bg-secondary);
+    border-radius: var(--radius-md);
+    border-left: 2px solid var(--border-secondary);
+  }
+
+  .step-label {
+    font-size: 11px; font-weight: 500; color: var(--text-tertiary);
+    text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px;
+  }
+
+  .cmd-block {
+    background: var(--bg-tertiary);
+    border: 0.5px solid var(--border-tertiary);
+    border-radius: var(--radius-md);
+    padding: 12px 14px; margin-bottom: 10px;
+  }
+  .cmd-row { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
+  .cmd-row:last-child { margin-bottom: 0; }
+  .prompt { color: var(--success-text); font-family: var(--mono); font-size: 12px; padding-top: 1px; }
+  .cmd { font-family: var(--mono); font-size: 12px; color: var(--text-primary); flex: 1; }
+  .cmd-comment {
+    font-family: var(--mono); font-size: 11px; color: var(--text-tertiary);
+    display: block; padding-left: 16px; margin-top: 2px;
+  }
+
+  .verify-block { margin-top: 12px; }
+  .verify-title { font-size: 12px; font-weight: 500; color: var(--text-tertiary); margin-bottom: 6px; }
+  .verify-item {
+    display: flex; align-items: flex-start; gap: 8px; padding: 6px 10px;
+    border-radius: var(--radius-md); font-size: 13px;
+    color: var(--text-secondary); margin-bottom: 4px;
+    border: 0.5px solid var(--border-tertiary);
+  }
+  .verify-check { color: var(--success-text); font-size: 12px; margin-top: 1px; }
+
+  .ask-btn {
+    margin-top: 12px; padding: 7px 14px; border-radius: 20px; font-size: 12px;
+    border: 0.5px solid var(--border-secondary); background: transparent;
+    color: var(--text-secondary); cursor: pointer; transition: all 0.15s;
+    font-family: inherit;
+  }
+  .ask-btn:hover { background: var(--bg-secondary); color: var(--text-primary); }
+
+  .nav-row { display: flex; gap: 8px; margin-top: 1.5rem; }
+  .nav-btn {
+    flex: 1; padding: 9px; border-radius: var(--radius-md); font-size: 13px; font-weight: 500;
+    border: 0.5px solid var(--border-secondary); background: transparent;
+    color: var(--text-primary); cursor: pointer; transition: all 0.15s;
+    font-family: inherit;
+  }
+  .nav-btn:hover { background: var(--bg-secondary); }
+  .nav-btn.primary { background: var(--text-primary); color: var(--bg-primary); border-color: transparent; }
+  .nav-btn.primary:hover { opacity: 0.85; }
+
+  .tip-box {
+    margin-top: 1.5rem; padding: 12px 14px;
+    background: var(--bg-secondary); border-radius: var(--radius-md);
+    border: 0.5px solid var(--border-tertiary);
+    font-size: 13px; color: var(--text-secondary); line-height: 1.6;
+  }
+  .tip-box strong { color: var(--text-primary); font-weight: 500; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="lab-header">
+    <div class="lab-title-1">Universidad del Valle</div>
+    <div class="lab-title">Laboratorio: Fundamentos de Linux</div>
+    <div class="lab-title">Profesor: Julian Enrique Castro Segura</div>
+    <div class="lab-title">Curso: 750001C SISTEMAS OPERATIVOS - Gr.: 51</div>
+    <div class="lab-sub">4 módulos · ~2 horas · Practica en WSL o jslinux.org</div>
+  </div>
+
+  <div class="progress-bar-wrap">
+    <div class="progress-label"><span>Progreso</span><span id="prog-text">0 / 4 módulos</span></div>
+    <div class="progress-track"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+  </div>
+
+  <div class="section-tabs">
+    <button class="tab-btn active" onclick="showSection(0)">1 · Directorios y archivos</button>
+    <button class="tab-btn" onclick="showSection(1)">2 · Editor nano</button>
+    <button class="tab-btn" onclick="showSection(2)">3 · Permisos</button>
+    <button class="tab-btn" onclick="showSection(3)">4 · Procesos</button>
+  </div>
+
+  <!-- SECCIÓN 1 -->
+  <div class="section active" id="sec-0">
+    <div class="section-intro">Aprenderás a navegar el sistema de archivos de Linux y a crear, mover y eliminar archivos y directorios usando la terminal.</div>
+    <div class="exercises">
+
+      <div class="exercise-card">
+        <div class="exercise-header" onclick="toggleEx(this)">
+          <div class="ex-num">1</div>
+          <div class="ex-title">Navegar el sistema de archivos</div>
+          <span class="ex-diff diff-easy">Fácil</span>
+          <span class="ex-chevron">▶</span>
+        </div>
+        <div class="exercise-body">
+          <div class="ex-objective">Objetivo: conocer los comandos básicos de navegación y comprender la estructura jerárquica del sistema de archivos Linux.</div>
+          <div class="step-label">Comandos</div>
+          <div class="cmd-block">
+            <div class="cmd-row"><span class="prompt">$</span><span class="cmd">pwd</span></div>
+            <span class="cmd-comment"># muestra el directorio actual (print working directory)</span>
+            <div class="cmd-row"><span class="prompt">$</span><span class="cmd">ls</span></div>
+            <span class="cmd-comment"># lista los archivos del directorio actual</span>
+            <div class="cmd-row"><span class="prompt">$</span><span class="cmd">ls -la</span></div>
+            <span class="cmd-comment"># lista con detalles y archivos ocultos</span>
+            <div class="cmd-row"><span class="prompt">$</span><span class="cmd">cd /</span></div>
+            <span class="cmd-comment"># ir a la raíz del sistema</span>
+            <div class="cmd-row"><span class="prompt">$</span><span class="cmd">ls</span></div>
+            <span class="cmd-comment"># observa los directorios: etc, usr, home, var...</span>
+            <div class="cmd-row"><span class="prompt">$</span><span class="cmd">cd ~</span></div>
+            <span class="cmd-comment"># volver a tu directorio personal</span>
+            <div class="cmd-row"><span class="prompt">$</span><span class="cmd">cd ..</span></div>
+            <span class="cmd-comment"># subir un nivel en la jerarquía</span>
+          </div>
+          <div class="verify-block">
+            <div class="verify-title">Verifica que puedes:</div>
+            <div class="verify-item"><span class="verify-check">✓</span>Identificar tu directorio actual con pwd</div>
+            <div class="verify-item"><span class="verify-check">✓</span>Ver archivos ocultos (inician con punto) con ls -la</div>
+            <div class="verify-item"><span class="verify-check">✓</span>Navegar entre / y ~ sin perderte</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="exercise-card">
+        <div class="exercise-header" onclick="toggleEx(this)">
+          <div class="ex-num">2</div>
+          <div class="ex-title">Crear y organizar directorios</div>
+          <span class="ex-diff diff-easy">Fácil</span>
+          <span class="ex-chevron">▶</span>
+        </div>
+        <div class="exercise-body">
+          <div class="ex-objective">Objetivo: crear una estructura de directorios para un proyecto y practicar los comandos mkdir, rmdir, mv y cp.</div>
+          <div class="step-label">Comandos</div>
+          <div class="cmd-block">
+            <div class="cmd-row"><span class="prompt">$</span><span class="cmd">mkdir proyecto_so</span></div>
+            <span class="cmd-comment"># crea el directorio principal</span>
+            <div class="cmd-row"><span class="prompt">$</span><span class="cmd">mkdir -p proyecto_so/src proyecto_so/docs proyecto_so/tests</span></div>
+            <span class="cmd-comment"># crea subdirectorios con -p (crea padres si no existen)</span>
+            <div class="cmd-row"><span class="prompt">$</span><span class="cmd">tree proyecto_so</span></div>
+            <span class="cmd-comment"># muestra la estructura en árbol</span>
+            <div class="cmd-row"><span class="prompt">$</span><span class="cmd">ls -R proyecto_so</span></div>
+            <span class="cmd-comment"># alternativa: lista recursiva</span>
+            <div class="cmd-row"><span class="prompt">$</span><span class="cmd">mv proyecto_so/tests proyecto_so/pruebas</span></div>
+            <span class="cmd-comment"># renombrar un directorio</span>
+            <div class="cmd-row"><span class="prompt">$</span><span class="cmd">rmdir proyecto_so/pruebas</span></div>
+            <span class="cmd-comment"># eliminar directorio vacío</span>
+          </div>
+          <div class="verify-block">
+            <div class="verify-title">Verifica que puedes:</div>
+            <div class="verify-item"><span class="verify-check">✓</span>Crear directorios anidados con mkdir -p</div>
+            <div class="verify-item"><span class="verify-check">✓</span>Renombrar un directorio con mv</div>
+            <div class="verify-item"><span class="verify-check">✓</span>Entender por qué rmdir falla si el directorio no está vacío</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="exercise-card">
+        <div class="exercise-header" onclick="toggleEx(this)">
+          <div class="ex-num">3</div>
+          <div class="ex-title">Manipular archivos</div>
+          <span class="ex-diff diff-easy">Fácil</span>
+          <span class="ex-chevron">▶</span>
+        </div>
+        <div class="exercise-body">
+          <div class="ex-objective">Objetivo: crear, copiar y mover archivos. Explorar contenido sin un editor de texto.</div>
+          <div class="cmd-block">
+            <div class="cmd-row"><span class="prompt">$</span><span class="cmd">touch proyecto_so/src/main.c</span></div>
+            <span class="cmd-comment"># crear archivo vacío</span>
+            <div class="cmd-row"><span class="prompt">$</span><span class="cmd">echo "Hola Linux" > proyecto_so/docs/readme.txt</span></div>
+            <span class="cmd-comment"># crear archivo con contenido (redirección)</span>
+            <div class="cmd-row"><span class="prompt">$</span><span class="cmd">echo "Segunda línea" >> proyecto_so/docs/readme.txt</span></div>
+            <span class="cmd-comment"># >> agrega al final sin sobrescribir</span>
+            <div class="cmd-row"><span class="prompt">$</span><span class="cmd">cat proyecto_so/docs/readme.txt</span></div>
+            <span class="cmd-comment"># ver el contenido completo</span>
+            <div class="cmd-row"><span class="prompt">$</span><span class="cmd">cp proyecto_so/docs/readme.txt proyecto_so/src/</span></div>
+            <span class="cmd-comment"># copiar a otro directorio</span>
+            <div class="cmd-row"><span class="prompt">$</span><span class="cmd">mv proyecto_so/src/readme.txt proyecto_so/src/notas.txt</span></div>
+            <span class="cmd-comment"># mover / renombrar</span>
+            <div class="cmd-row"><span class="prompt">$</span><span class="cmd">rm proyecto_so/src/notas.txt</span></div>
+            <span class="cmd-comment"># eliminar archivo (sin confirmación)</span>
+          </div>
+          <div class="verify-block">
+            <div class="verify-title">Verifica que puedes:</div>
+            <div class="verify-item"><span class="verify-check">✓</span>Distinguir entre > (sobrescribe) y >> (agrega)</div>
+            <div class="verify-item"><span class="verify-check">✓</span>Leer un archivo con cat, head y tail</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="nav-row">
+      <button class="nav-btn primary" onclick="nextSection(0)">Siguiente módulo →</button>
+    </div>
+  </div>
+
+  <!-- SECCIÓN 2 -->
+  <div class="section" id="sec-1">
+    <div class="section-intro">El editor nano es el editor de texto en terminal más accesible para principiantes. Aprenderás a abrir, editar y guardar archivos directamente desde la consola.</div>
+    <div class="exercises">
+
+      <div class="exercise-card">
+        <div class="exercise-header" onclick="toggleEx(this)">
+          <div class="ex-num">1</div>
+          <div class="ex-title">Crear y editar un script con nano</div>
+          <span class="ex-diff diff-easy">Fácil</span>
+          <span class="ex-chevron">▶</span>
+        </div>
+        <div class="exercise-body">
+          <div class="ex-objective">Objetivo: familiarizarse con la interfaz de nano, sus atajos de teclado y guardar cambios en un archivo.</div>
+          <div class="cmd-block">
+            <div class="cmd-row"><span class="prompt">$</span><span class="cmd">nano proyecto_so/docs/notas.txt</span></div>
+            <span class="cmd-comment"># abre (o crea) el archivo en nano</span>
+          </div>
+          <div class="step-label">Dentro de nano</div>
+          <div class="cmd-block">
+            <div class="cmd-row"><span class="prompt">›</span><span class="cmd">Escribe varias líneas de texto</span></div>
+            <div class="cmd-row"><span class="prompt">›</span><span class="cmd">Ctrl + O  →  guardar (Write Out)</span></div>
+            <div class="cmd-row"><span class="prompt">›</span><span class="cmd">Enter     →  confirmar nombre del archivo</span></div>
+            <div class="cmd-row"><span class="prompt">›</span><span class="cmd">Ctrl + X  →  salir de nano</span></div>
+            <div class="cmd-row"><span class="prompt">›</span><span class="cmd">Ctrl + K  →  cortar línea actual</span></div>
+            <div class="cmd-row"><span class="prompt">›</span><span class="cmd">Ctrl + U  →  pegar línea</span></div>
+            <div class="cmd-row"><span class="prompt">›</span><span class="cmd">Ctrl + W  →  buscar texto</span></div>
+          </div>
+          <div class="verify-block">
+            <div class="verify-title">Verifica que puedes:</div>
+            <div class="verify-item"><span class="verify-check">✓</span>Abrir nano, escribir texto y guardar sin salir</div>
+            <div class="verify-item"><span class="verify-check">✓</span>Buscar una palabra dentro del archivo con Ctrl+W</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="exercise-card">
+        <div class="exercise-header" onclick="toggleEx(this)">
+          <div class="ex-num">2</div>
+          <div class="ex-title">Crear un script de shell básico</div>
+          <span class="ex-diff diff-med">Intermedio</span>
+          <span class="ex-chevron">▶</span>
+        </div>
+        <div class="exercise-body">
+          <div class="ex-objective">Objetivo: escribir un script de bash que imprima información del sistema y ejecutarlo desde la terminal.</div>
+          <div class="cmd-block">
+            <div class="cmd-row"><span class="prompt">$</span><span class="cmd">nano proyecto_so/src/info.sh</span></div>
+          </div>
+          <div class="step-label">Contenido del script (escríbelo en nano)</div>
+          <div class="cmd-block">
+            <div class="cmd-row"><span class="prompt"> </span><span class="cmd">#!/bin/bash</span></div>
+            <div class="cmd-row"><span class="prompt"> </span><span class="cmd">echo "=== Info del sistema ==="</span></div>
+            <div class="cmd-row"><span class="prompt"> </span><span class="cmd">echo "Usuario: $(whoami)"</span></div>
+            <div class="cmd-row"><span class="prompt"> </span><span class="cmd">echo "Directorio: $(pwd)"</span></div>
+            <div class="cmd-row"><span class="prompt"> </span><span class="cmd">echo "Fecha: $(date)"</span></div>
+            <div class="cmd-row"><span class="prompt"> </span><span class="cmd">echo "Uptime: $(uptime -p)"</span></div>
+          </div>
+          <div class="step-label">Guardar y ejecutar</div>
+          <div class="cmd-block">
+            <div class="cmd-row"><span class="prompt">$</span><span class="cmd">chmod +x proyecto_so/src/info.sh</span></div>
+            <span class="cmd-comment"># dar permiso de ejecución</span>
+            <div class="cmd-row"><span class="prompt">$</span><span class="cmd">./proyecto_so/src/info.sh</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="nav-row">
+      <button class="nav-btn" onclick="prevSection(1)">← Anterior</button>
+      <button class="nav-btn primary" onclick="nextSection(1)">Siguiente módulo →</button>
+    </div>
+  </div>
+
+  <!-- SECCIÓN 3 -->
+  <div class="section" id="sec-2">
+    <div class="section-intro">Los permisos en Linux controlan quién puede leer, escribir o ejecutar cada archivo. Son esenciales para la seguridad y la administración del sistema.</div>
+    <div class="exercises">
+
+      <div class="exercise-card">
+        <div class="exercise-header" onclick="toggleEx(this)">
+          <div class="ex-num">1</div>
+          <div class="ex-title">Leer e interpretar permisos</div>
+          <span class="ex-diff diff-easy">Fácil</span>
+          <span class="ex-chevron">▶</span>
+        </div>
+        <div class="exercise-body">
+          <div class="ex-objective">Objetivo: entender la notación rwx y los tres grupos de permisos (propietario, grupo, otros).</div>
+          <div class="cmd-block">
+            <div class="cmd-row"><span class="prompt">$</span><span class="cmd">ls -la proyecto_so/src/</span></div>
+            <span class="cmd-comment"># ejemplo de salida: -rwxr-xr-- 1 user group 245 main.c</span>
+            <div class="cmd-row"><span class="prompt">$</span><span class="cmd">stat proyecto_so/src/info.sh</span></div>
+            <span class="cmd-comment"># info detallada incluyendo permisos en octal</span>
+          </div>
+          <div class="step-label">Estructura de permisos</div>
+          <div class="cmd-block">
+            <div class="cmd-row"><span class="prompt"> </span><span class="cmd">- rwx r-x r--</span></div>
+            <span class="cmd-comment"># tipo | propietario | grupo | otros</span>
+            <div class="cmd-row"><span class="prompt"> </span><span class="cmd">r = leer (read)      = 4</span></div>
+            <div class="cmd-row"><span class="prompt"> </span><span class="cmd">w = escribir (write) = 2</span></div>
+            <div class="cmd-row"><span class="prompt"> </span><span class="cmd">x = ejecutar (exec)  = 1</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="exercise-card">
+        <div class="exercise-header" onclick="toggleEx(this)">
+          <div class="ex-num">2</div>
+          <div class="ex-title">Cambiar permisos con chmod</div>
+          <span class="ex-diff diff-med">Intermedio</span>
+          <span class="ex-chevron">▶</span>
+        </div>
+        <div class="exercise-body">
+          <div class="ex-objective">Objetivo: modificar permisos usando notación simbólica y numérica (octal) con chmod.</div>
+          <div class="cmd-block">
+            <div class="cmd-row"><span class="prompt">$</span><span class="cmd">chmod 644 proyecto_so/docs/readme.txt</span></div>
+            <span class="cmd-comment"># propietario: rw-  grupo: r--  otros: r--</span>
+            <div class="cmd-row"><span class="prompt">$</span><span class="cmd">chmod 755 proyecto_so/src/info.sh</span></div>
+            <span class="cmd-comment"># propietario: rwx  grupo: r-x  otros: r-x</span>
+            <div class="cmd-row"><span class="prompt">$</span><span class="cmd">chmod u+x proyecto_so/src/main.c</span></div>
+            <span class="cmd-comment"># notación simbólica: agrega ejecución al usuario</span>
+            <div class="cmd-row"><span class="prompt">$</span><span class="cmd">chmod o-r proyecto_so/docs/readme.txt</span></div>
+            <span class="cmd-comment"># quita lectura a "otros"</span>
+            <div class="cmd-row"><span class="prompt">$</span><span class="cmd">chmod a+r proyecto_so/docs/readme.txt</span></div>
+            <span class="cmd-comment"># agrega lectura a todos (a = all)</span>
+            <div class="cmd-row"><span class="prompt">$</span><span class="cmd">ls -la proyecto_so/docs/</span></div>
+            <span class="cmd-comment"># verifica los cambios</span>
+          </div>
+          <div class="verify-block">
+            <div class="verify-title">Verifica que puedes:</div>
+            <div class="verify-item"><span class="verify-check">✓</span>Aplicar permisos en notación octal (644, 755, 700)</div>
+            <div class="verify-item"><span class="verify-check">✓</span>Aplicar permisos en notación simbólica (u+x, o-r)</div>
+            <div class="verify-item"><span class="verify-check">✓</span>Confirmar los cambios con ls -la</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="exercise-card">
+        <div class="exercise-header" onclick="toggleEx(this)">
+          <div class="ex-num">3</div>
+          <div class="ex-title">Propietario con chown</div>
+          <span class="ex-diff diff-med">Intermedio</span>
+          <span class="ex-chevron">▶</span>
+        </div>
+        <div class="exercise-body">
+          <div class="ex-objective">Objetivo: entender el concepto de propietario y grupo en Linux, y cómo cambiarlo con chown.</div>
+          <div class="cmd-block">
+            <div class="cmd-row"><span class="prompt">$</span><span class="cmd">whoami</span></div>
+            <span class="cmd-comment"># ver tu usuario actual</span>
+            <div class="cmd-row"><span class="prompt">$</span><span class="cmd">id</span></div>
+            <span class="cmd-comment"># ver UID, GID y grupos a los que perteneces</span>
+            <div class="cmd-row"><span class="prompt">$</span><span class="cmd">ls -la proyecto_so/src/info.sh</span></div>
+            <span class="cmd-comment"># observa el propietario y grupo</span>
+            <div class="cmd-row"><span class="prompt">$</span><span class="cmd">sudo chown root proyecto_so/src/info.sh</span></div>
+            <span class="cmd-comment"># cambia propietario a root (requiere sudo)</span>
+            <div class="cmd-row"><span class="prompt">$</span><span class="cmd">sudo chown $USER:$USER proyecto_so/src/info.sh</span></div>
+            <span class="cmd-comment"># devolver a tu usuario</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="nav-row">
+      <button class="nav-btn" onclick="prevSection(2)">← Anterior</button>
+      <button class="nav-btn primary" onclick="nextSection(2)">Siguiente módulo →</button>
+    </div>
+  </div>
+
+  <!-- SECCIÓN 4 -->
+  <div class="section" id="sec-3">
+    <div class="section-intro">Los procesos son la unidad básica de ejecución en un sistema operativo. Aprenderás a listarlos, monitorearlos, enviar señales y hacer un primer acercamiento al scheduling.</div>
+    <div class="exercises">
+
+      <div class="exercise-card">
+        <div class="exercise-header" onclick="toggleEx(this)">
+          <div class="ex-num">1</div>
+          <div class="ex-title">Listar procesos con ps y top</div>
+          <span class="ex-diff diff-easy">Fácil</span>
+          <span class="ex-chevron">▶</span>
+        </div>
+        <div class="exercise-body">
+          <div class="ex-objective">Objetivo: observar los procesos activos del sistema y entender la información que expone el kernel sobre cada uno.</div>
+          <div class="cmd-block">
+            <div class="cmd-row"><span class="prompt">$</span><span class="cmd">ps</span></div>
+            <span class="cmd-comment"># procesos de tu sesión actual</span>
+            <div class="cmd-row"><span class="prompt">$</span><span class="cmd">ps aux</span></div>
+            <span class="cmd-comment"># todos los procesos del sistema con detalles</span>
+            <div class="cmd-row"><span class="prompt">$</span><span class="cmd">ps aux | grep bash</span></div>
+            <span class="cmd-comment"># filtrar procesos por nombre</span>
+            <div class="cmd-row"><span class="prompt">$</span><span class="cmd">top</span></div>
+            <span class="cmd-comment"># monitor interactivo (q para salir, k para matar proceso)</span>
+            <div class="cmd-row"><span class="prompt">$</span><span class="cmd">htop</span></div>
+            <span class="cmd-comment"># versión mejorada de top (si está disponible)</span>
+          </div>
+          <div class="step-label">Columnas clave en ps aux</div>
+          <div class="cmd-block">
+            <div class="cmd-row"><span class="prompt"> </span><span class="cmd">PID     = identificador único del proceso</span></div>
+            <div class="cmd-row"><span class="prompt"> </span><span class="cmd">%CPU    = uso de CPU en ese momento</span></div>
+            <div class="cmd-row"><span class="prompt"> </span><span class="cmd">%MEM    = uso de memoria</span></div>
+            <div class="cmd-row"><span class="prompt"> </span><span class="cmd">STAT    = estado: R(running) S(sleeping) Z(zombie)</span></div>
+            <div class="cmd-row"><span class="prompt"> </span><span class="cmd">COMMAND = nombre del proceso</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="exercise-card">
+        <div class="exercise-header" onclick="toggleEx(this)">
+          <div class="ex-num">2</div>
+          <div class="ex-title">Procesos en background y foreground</div>
+          <span class="ex-diff diff-med">Intermedio</span>
+          <span class="ex-chevron">▶</span>
+        </div>
+        <div class="exercise-body">
+          <div class="ex-objective">Objetivo: entender la diferencia entre ejecutar procesos en primer y segundo plano, conceptos directamente ligados al scheduling del SO.</div>
+          <div class="cmd-block">
+            <div class="cmd-row"><span class="prompt">$</span><span class="cmd">sleep 60 &</span></div>
+            <span class="cmd-comment"># lanza proceso en background (&)</span>
+            <div class="cmd-row"><span class="prompt">$</span><span class="cmd">jobs</span></div>
+            <span class="cmd-comment"># lista trabajos en background de esta sesión</span>
+            <div class="cmd-row"><span class="prompt">$</span><span class="cmd">sleep 30</span></div>
+            <span class="cmd-comment"># proceso en foreground (bloquea la terminal)</span>
+            <div class="cmd-row"><span class="prompt">$</span><span class="cmd">Ctrl + Z</span></div>
+            <span class="cmd-comment"># suspender (pausa el proceso)</span>
+            <div class="cmd-row"><span class="prompt">$</span><span class="cmd">bg</span></div>
+            <span class="cmd-comment"># continuar en background</span>
+            <div class="cmd-row"><span class="prompt">$</span><span class="cmd">fg</span></div>
+            <span class="cmd-comment"># traer de vuelta al foreground</span>
+            <div class="cmd-row"><span class="prompt">$</span><span class="cmd">kill %1</span></div>
+            <span class="cmd-comment"># matar el trabajo #1 (ver con jobs)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exercise-card">
+        <div class="exercise-header" onclick="toggleEx(this)">
+          <div class="ex-num">3</div>
+          <div class="ex-title">Señales y prioridades de procesos</div>
+          <span class="ex-diff diff-hard">Avanzado</span>
+          <span class="ex-chevron">▶</span>
+        </div>
+        <div class="exercise-body">
+          <div class="ex-objective">Objetivo: enviar señales a procesos con kill y entender cómo el valor nice afecta la prioridad de scheduling.</div>
+          <div class="cmd-block">
+            <div class="cmd-row"><span class="prompt">$</span><span class="cmd">sleep 120 &</span></div>
+            <span class="cmd-comment"># crear un proceso para practicar</span>
+            <div class="cmd-row"><span class="prompt">$</span><span class="cmd">ps aux | grep sleep</span></div>
+            <span class="cmd-comment"># anotar el PID</span>
+            <div class="cmd-row"><span class="prompt">$</span><span class="cmd">kill -15 &lt;PID&gt;</span></div>
+            <span class="cmd-comment"># SIGTERM: pide al proceso que termine (gentil)</span>
+            <div class="cmd-row"><span class="prompt">$</span><span class="cmd">kill -9 &lt;PID&gt;</span></div>
+            <span class="cmd-comment"># SIGKILL: terminación forzada (no se puede ignorar)</span>
+            <div class="cmd-row"><span class="prompt">$</span><span class="cmd">nice -n 10 sleep 60 &</span></div>
+            <span class="cmd-comment"># lanzar con prioridad más baja (nice 10 = menos urgente)</span>
+            <div class="cmd-row"><span class="prompt">$</span><span class="cmd">ps -l | grep sleep</span></div>
+            <span class="cmd-comment"># ver columna NI (nice value) y PRI (prioridad)</span>
+            <div class="cmd-row"><span class="prompt">$</span><span class="cmd">renice -n 5 &lt;PID&gt;</span></div>
+            <span class="cmd-comment"># cambiar nice de un proceso en ejecución</span>
+          </div>
+          <div class="step-label">Señales más importantes</div>
+          <div class="cmd-block">
+            <div class="cmd-row"><span class="prompt"> </span><span class="cmd">SIGHUP  (1)  = recarga configuración</span></div>
+            <div class="cmd-row"><span class="prompt"> </span><span class="cmd">SIGINT  (2)  = Ctrl+C (interrupción)</span></div>
+            <div class="cmd-row"><span class="prompt"> </span><span class="cmd">SIGTERM (15) = terminación ordenada</span></div>
+            <div class="cmd-row"><span class="prompt"> </span><span class="cmd">SIGKILL (9)  = forzar (no ignorable)</span></div>
+          </div>
+          <div class="verify-block">
+            <div class="verify-title">Verifica que puedes:</div>
+            <div class="verify-item"><span class="verify-check">✓</span>Enviar SIGTERM y SIGKILL a un proceso por PID</div>
+            <div class="verify-item"><span class="verify-check">✓</span>Explicar la diferencia entre ambas señales</div>
+            <div class="verify-item"><span class="verify-check">✓</span>Observar el nice value en ps -l y relacionarlo con el scheduling</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="nav-row">
+      <button class="nav-btn" onclick="prevSection(3)">← Anterior</button>
+    </div>
+
+    <div class="tip-box">
+      <strong>¿Terminaste el laboratorio?</strong> Escribe 5 preguntas sobre permisos, procesos y scheduling para verificar lo que aprendiste.
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const tabs = document.querySelectorAll('.tab-btn');
+  const sections = document.querySelectorAll('.section');
+  const completed = new Set();
+
+  function showSection(i) {
+    tabs.forEach((t, idx) => t.classList.toggle('active', idx === i));
+    sections.forEach((s, idx) => s.classList.toggle('active', idx === i));
+    window.scrollTo(0, 0);
+  }
+
+  function nextSection(i) {
+    completed.add(i);
+    updateProgress();
+    showSection(i + 1);
+  }
+
+  function prevSection(i) {
+    showSection(i - 1);
+  }
+
+  function updateProgress() {
+    const n = completed.size;
+    document.getElementById('prog-text').textContent = n + ' / 4 módulos';
+    document.getElementById('prog-fill').style.width = (n / 4 * 100) + '%';
+  }
+
+  function toggleEx(header) {
+    const body = header.nextElementSibling;
+    const chevron = header.querySelector('.ex-chevron');
+    const isOpen = body.classList.contains('open');
+    body.classList.toggle('open', !isOpen);
+    header.classList.toggle('open', !isOpen);
+    chevron.classList.toggle('open', !isOpen);
+  }
+</script>
+</body>
+</html>

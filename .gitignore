@@ -1,0 +1,27 @@
+# Proyectos universitarios ya alojados en GitHub
+/2/FLP/racket/Trabajos/
+/2/desarollo_software/Proyecto/Proyecto-final-DS1/
+/2/simulacion_computacionnum/Proyect/Proyect_simulacion/
+
+# Dependencias de programacion
+node_modules/
+.venv/
+venv/
+__pycache__/
+.next/
+.pytest_cache/
+*.pyc
+
+# Credenciales y configuraciones privadas
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Archivos temporales
+Thumbs.db
+desktop.ini
+.DS_Store
+~$*
+*.tmp

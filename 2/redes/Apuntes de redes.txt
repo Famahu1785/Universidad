@@ -1,0 +1,8 @@
+Apuntes de redes
+
+Dirección ip: es lógica, la maneja el proveedor 
+
+Dirección mac: es física, estatica (no se puede modificar)
+
+
+Diferencia entre el modo tronc y el modo access
